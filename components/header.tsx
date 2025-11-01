@@ -3,6 +3,8 @@
 import { useState } from "react"
 import { Menu, X } from "lucide-react"
 import Link from "next/link"
+import Image, { StaticImageData } from 'next/image'; 
+import logo from "../assets/logo.png"; // Mantenha a importação da imagem
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false)
@@ -10,12 +12,13 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
       <nav className="container mx-auto px-4 py-4 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2">
-          <div className="w-10 h-10 bg-gradient-to-br from-primary to-accent rounded-lg flex items-center justify-center">
-            <span className="text-white font-bold text-lg">H</span>
-          </div>
-          <span className="font-bold text-xl text-foreground">HelpTechPG</span>
-        </Link>
+        <Image 
+            src={logo} // Passa o OBJETO logo diretamente para a prop src
+            alt="Logo HelpTechPG" 
+            width={40}  // Defina a largura exata desejada
+            height={40} // Defina a altura exata desejada
+            className="rounded-lg" 
+          />
 
         <div className="hidden md:flex items-center gap-8">
           <a href="/#tech" className="text-foreground hover:text-primary transition-colors">
