@@ -5,8 +5,8 @@
   "scripts": {
     "build": "next build",
     "dev": "next dev",
-    "lint": "eslint .",
-    "start": "next start",
+    "start": "next start -H 0.0.0.0 -p $PORT",
+    "lint": "next lint",
     "start:dev": "next dev"
   },
   "dependencies": {
